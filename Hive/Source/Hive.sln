@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.21005.1
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12405.243
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Shared", "Shared\Shared.vcxproj", "{92C57338-E848-422B-8E81-6F6D11671750}"
 EndProject
@@ -23,6 +23,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DatabaseMySql", "Database\Implementation\DatabaseMySql\DatabaseMySql.vcxproj", "{E6BA8EFD-342A-409B-9273-6463009E5DCA}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DatabasePostgre", "Database\Implementation\DatabasePostgre\DatabasePostgre.vcxproj", "{3A94A40D-418F-4890-829D-7CD16EA1AB6C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DatabaseMariaDB", "Database\Implementation\DatabaseMariaDB\DatabaseMariaDB.vcxproj", "{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -62,6 +64,10 @@ Global
 		{3A94A40D-418F-4890-829D-7CD16EA1AB6C}.Release|Win32.ActiveCfg = Release|Win32
 		{3A94A40D-418F-4890-829D-7CD16EA1AB6C}.Release|Win32.Build.0 = Release|Win32
 		{3A94A40D-418F-4890-829D-7CD16EA1AB6C}.Release|Win32.Deploy.0 = Release|Win32
+		{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B}.Debug|Win32.ActiveCfg = Debug|Win32
+		{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B}.Debug|Win32.Build.0 = Debug|Win32
+		{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B}.Release|Win32.ActiveCfg = Release|Win32
+		{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B}.Release|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -70,5 +76,9 @@ Global
 		{E0E04F80-0DB4-4946-B956-4BCA754DAB71} = {64A7A09C-C971-4934-9B73-D6FD1741CE70}
 		{E6BA8EFD-342A-409B-9273-6463009E5DCA} = {64A7A09C-C971-4934-9B73-D6FD1741CE70}
 		{3A94A40D-418F-4890-829D-7CD16EA1AB6C} = {64A7A09C-C971-4934-9B73-D6FD1741CE70}
+		{31CA5DD9-2D1C-4A19-8DDE-4F5CF16F896B} = {64A7A09C-C971-4934-9B73-D6FD1741CE70}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C1EB80CF-15A0-4503-A595-D2B9E1F1C916}
 	EndGlobalSection
 EndGlobal

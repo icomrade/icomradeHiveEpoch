@@ -24,7 +24,7 @@
 
 #ifdef WIN32
 #include <winsock2.h>
-#include <C:\Program Files (x86)\MySQL\MySQL Server 5.7\include\mysql.h>
+#include <mysql.h>
 #else
 #include <mysql.h>
 #endif

@@ -95,7 +95,7 @@ MySQLConnection::MySQLConnection( ConcreteDatabase& db, const Database::KeyValue
 		//Set charset for the connection string
 		mysql_options(_myHandle,MYSQL_SET_CHARSET_NAME,"utf8");
 		//Disable automatic reconnection, we will do this manually (to re-create broken statements and such)
-		my_bool reconnect = 0;
+		my_bool reconnect = false;
 		mysql_options(_myHandle, MYSQL_OPT_RECONNECT, &reconnect);
 		//Update 2023 - Force TLS1.2
 		int setTLSFail = mysql_options(_myHandle, MYSQL_OPT_TLS_VERSION, "TLSv1.2");
@@ -140,7 +140,7 @@ MySQLConnection::MySQLConnection( ConcreteDatabase& db, const Database::KeyValue
 	if(_host==".")
 	{
 		unsigned int opt = MYSQL_PROTOCOL_SOCKET;
-		mysql_options(mysqlInit,MYSQL_OPT_PROTOCOL,(char const*)&opt);
+		mysql_options(_myHandle,MYSQL_OPT_PROTOCOL,(char const*)&opt);
 		_host = "localhost";
 		_port = 0;
 		_unixSocket = portOrSocket;
@@ -174,7 +174,7 @@ namespace
 			2001, //CR_SOCKET_CREATE_ERROR
 			2004, //CR_IPSOCK_ERROR
 			2007, //CR_VERSION_ERROR
-			2047, //CR_CONN_UNKNOW_PROTOCOL
+			2047, //CR_CONN_UNKNOWN_PROTOCOL
 		};
 
 		if (std::find(begin(errs),end(errs),errNo) != end(errs))
@@ -638,7 +638,7 @@ namespace
 			{
 				Int8 dest;
 				memcpy(&dest,par.buffer,sizeof(dest));
-				return lexical_cast<string>(static_cast<UInt32>(dest));
+				return lexical_cast<string>(static_cast<Int32>(dest));
 			}
 		case MYSQL_TYPE_SHORT:
 			if (par.is_unsigned)

@@ -321,7 +321,7 @@ Sqf::Value HiveExtApp::streamObjects( Sqf::Parameters params)
 			//set up initKey
 			{
 				boost::array<UInt8,16> keyData;
-				Poco::RandomInputStream().read((char*)keyData.c_array(),keyData.size());
+				Poco::RandomInputStream().read((char*)keyData.data(),keyData.size());
 				std::ostringstream ostr;
 				Poco::HexBinaryEncoder enc(ostr);
 				enc.rdbuf()->setLineLength(0);

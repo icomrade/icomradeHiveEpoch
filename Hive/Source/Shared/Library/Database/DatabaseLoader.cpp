@@ -60,6 +60,8 @@ string DatabaseLoader::GetDbModuleName( string dbType, bool physicalName )
 		dbType = "MySql";
 	else if (boost::icontains(dbType,"postgre"))
 		dbType = "Postgre";
+	else if (boost::icontains(dbType,"mariadb"))
+		dbType = "MariaDB";
 
 	string modName = "Database"+dbType;
 	if (physicalName)
